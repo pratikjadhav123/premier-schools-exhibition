@@ -1,0 +1,194 @@
+// ==========================================================================
+// Exhibition Section (What Makes This a Must-Visit) - Premier Schools Exhibition
+// ==========================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.exhibition {
+  padding: $spacing-4xl 0;
+  padding-bottom: $spacing-5xl;
+  position: relative;
+  overflow: hidden;
+  background: url('../images/EXHIBITION_BG.png') no-repeat center center;
+  background-size: cover;
+  
+  @include tablet {
+    padding: $spacing-3xl 0;
+    padding-bottom: $spacing-4xl;
+  }
+  
+  @include mobile {
+    padding: $spacing-2xl 0;
+    padding-bottom: $spacing-3xl;
+  }
+  
+  &__container {
+    @include container;
+    position: relative;
+    z-index: 1;
+  }
+  
+  &__title {
+    font-family: $font-primary;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    text-align: center;
+    margin-bottom: $spacing-3xl;
+    
+    @include tablet {
+      font-size: $font-size-xl;
+      margin-bottom: $spacing-2xl;
+    }
+    
+    @include mobile {
+      font-size: $font-size-lg;
+    }
+  }
+  
+  &__slider {
+    position: relative;
+  }
+  
+  &__slider-container {
+    overflow: hidden;
+  }
+  
+  &__slider-track {
+    display: flex;
+    transition: transform $transition-slider;
+  }
+  
+  &__slider-slide {
+    flex: 0 0 calc(100% / 4);
+    padding: 0 $spacing-md;
+    
+    @include breakpoint(1200px) {
+      flex: 0 0 calc(100% / 3);
+    }
+    
+    @include tablet {
+      flex: 0 0 50%;
+    }
+    
+    @include mobile {
+      flex: 0 0 100%;
+      padding: 0 $spacing-sm;
+    }
+  }
+  
+  &__card {
+    background: $gradient-purple-light;
+    border-radius: $border-radius-xl;
+    padding: $spacing-xl;
+    height: 280px;
+    @include flex-column;
+    transition: all $transition-normal;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-lg;
+    }
+    
+    @include reduced-motion {
+      &:hover {
+        transform: none;
+      }
+    }
+    
+    @include mobile {
+      height: auto;
+      min-height: 240px;
+      padding: $spacing-lg;
+    }
+  }
+  
+  &__card-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: $spacing-lg;
+    
+    img, svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    
+    @include mobile {
+      width: 48px;
+      height: 48px;
+      margin-bottom: $spacing-md;
+    }
+  }
+  
+  &__card-title {
+    font-family: $font-primary;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    margin-bottom: $spacing-sm;
+    
+    @include mobile {
+      font-size: $font-size-base;
+    }
+  }
+  
+  &__card-text {
+    @include small-text;
+    color: $color-text-light;
+    flex-grow: 1;
+    
+    @include mobile {
+      font-size: $font-size-xs;
+    }
+  }
+  
+  &__slider-nav {
+    @include flex-center;
+    gap: $spacing-md;
+    margin-top: $spacing-2xl;
+  }
+  
+  &__slider-arrow {
+    @include slider-arrow;
+    background-color: transparent;
+    border-color: $color-white;
+    color: $color-white;
+    
+    &:hover:not(:disabled) {
+      background-color: $color-white;
+      color: $color-primary;
+    }
+    
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+  }
+  
+  &__slider-dots {
+    @include slider-dots;
+    position: absolute;
+    bottom: -$spacing-xl;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    @include mobile {
+      position: static;
+      transform: none;
+      margin-top: $spacing-lg;
+    }
+  }
+  
+  &__slider-dot {
+    @include slider-dot;
+    background-color: rgba($color-white, 0.4);
+    
+    &:hover,
+    &--active {
+      background-color: $color-white;
+    }
+  }
+}

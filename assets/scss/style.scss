@@ -1,0 +1,17 @@
+// ==========================================================================
+// Main Stylesheet - Premier Schools Exhibition
+// ==========================================================================
+
+// Partials
+@use 'partials/variables' as *;
+@use 'partials/mixins' as *;
+@use 'partials/base';
+@use 'partials/header';
+@use 'partials/hero';
+@use 'partials/stats';
+@use 'partials/schools';
+@use 'partials/choose';
+@use 'partials/cta';
+@use 'partials/exhibition';
+@use 'partials/footer';
+@use 'partials/modal';

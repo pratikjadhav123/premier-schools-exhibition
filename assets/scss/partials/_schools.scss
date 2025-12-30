@@ -1,0 +1,135 @@
+// ==========================================================================
+// Participating Schools Section - Premier Schools Exhibition
+// ==========================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.schools {
+  @include section-padding;
+  background-color: $color-white;
+  overflow: hidden;
+  
+  &__container {
+    @include container;
+  }
+  
+  &__title {
+    @include heading-section;
+    text-align: center;
+    margin-bottom: $spacing-3xl;
+    
+    @include mobile {
+      margin-bottom: $spacing-2xl;
+    }
+  }
+  
+  &__marquee-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: $spacing-lg 0;
+    
+    // Fade edges
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100px;
+      z-index: 2;
+      pointer-events: none;
+      
+      @include mobile {
+        width: 50px;
+      }
+    }
+    
+    &::before {
+      left: 0;
+      background: linear-gradient(to right, $color-white, transparent);
+    }
+    
+    &::after {
+      right: 0;
+      background: linear-gradient(to left, $color-white, transparent);
+    }
+  }
+  
+  &__marquee {
+    display: flex;
+    width: max-content;
+    
+    &--left {
+      @include marquee-left;
+    }
+    
+    &--right {
+      @include marquee-right;
+    }
+    
+    // Pause on hover
+    &:hover {
+      animation-play-state: paused;
+    }
+    
+    // Pause on focus within
+    &:focus-within {
+      animation-play-state: paused;
+    }
+  }
+  
+  &__marquee-track {
+    display: flex;
+    gap: $spacing-2xl;
+    padding: 0 $spacing-xl;
+    
+    @include mobile {
+      gap: $spacing-xl;
+      padding: 0 $spacing-lg;
+    }
+  }
+  
+  &__logo-item {
+    flex-shrink: 0;
+    width: 120px;
+    height: 80px;
+    @include flex-center;
+    background-color: $color-white;
+    border-radius: $border-radius-md;
+    padding: $spacing-sm;
+    transition: transform $transition-normal;
+    
+    @include focus-visible;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+    
+    @include reduced-motion {
+      &:hover {
+        transform: none;
+      }
+    }
+    
+    @include mobile {
+      width: 100px;
+      height: 70px;
+    }
+  }
+  
+  &__logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  
+  // Row spacing
+  &__row {
+    margin-bottom: $spacing-lg;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}

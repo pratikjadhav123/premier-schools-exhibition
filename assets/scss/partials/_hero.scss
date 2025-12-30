@@ -1,0 +1,475 @@
+// ==========================================================================
+// Hero Section - Premier Schools Exhibition
+// ==========================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding-top: 80px; // Header height
+  background: $gradient-hero;
+  overflow: hidden;
+  
+  @include tablet {
+    padding-top: 70px;
+    min-height: auto;
+  }
+  
+  @include mobile {
+    padding-top: 60px;
+  }
+  
+  &__container {
+    @include container;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: $spacing-xl;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: $spacing-3xl 0;
+    
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: $spacing-2xl;
+      min-height: auto;
+      padding: $spacing-2xl 0;
+    }
+  }
+  
+  &__content {
+    color: $color-white;
+    
+    @include tablet {
+      text-align: center;
+      order: 1;
+    }
+  }
+  
+  &__title {
+    font-family: $font-primary;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    margin-bottom: $spacing-sm;
+    
+    @include tablet {
+      font-size: $font-size-2xl;
+    }
+    
+    @include mobile {
+      font-size: $font-size-xl;
+    }
+  }
+  
+  &__title-highlight {
+    color: $color-secondary;
+    display: block;
+    font-size: $font-size-4xl;
+    
+    @include tablet {
+      font-size: $font-size-3xl;
+    }
+    
+    @include mobile {
+      font-size: $font-size-2xl;
+    }
+  }
+  
+  &__subtitle {
+    font-family: $font-primary;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-medium;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: $spacing-xl;
+    opacity: 0.9;
+    
+    @include mobile {
+      font-size: $font-size-base;
+      letter-spacing: 1px;
+    }
+  }
+  
+  &__event-info {
+    display: inline-flex;
+    background-color: $color-secondary-light;
+    border-radius: $border-radius-full;
+    padding: $spacing-md $spacing-xl;
+    gap: $spacing-lg;
+    
+    @include mobile {
+      flex-direction: column;
+      gap: $spacing-sm;
+      padding: $spacing-md $spacing-lg;
+      border-radius: $border-radius-xl;
+    }
+  }
+  
+  &__event-location,
+  &__event-date {
+    @include flex-start;
+    gap: $spacing-sm;
+    color: $color-primary;
+  }
+  
+  &__event-label {
+    font-family: $font-primary;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    
+    @include mobile {
+      font-size: $font-size-sm;
+    }
+  }
+  
+  &__event-sublabel {
+    font-size: $font-size-sm;
+    color: $color-text-light;
+    
+    @include mobile {
+      font-size: $font-size-xs;
+    }
+  }
+  
+  &__event-divider {
+    width: 1px;
+    background-color: rgba($color-primary, 0.2);
+    
+    @include mobile {
+      width: 100%;
+      height: 1px;
+    }
+  }
+  
+  // Image Slider Section - Dual Axis Animated Grid
+  &__slider {
+    position: relative;
+    
+    @include tablet {
+      order: 2;
+    }
+    
+    &:hover {
+      .hero__slider-column-track {
+        animation-play-state: paused;
+      }
+    }
+  }
+  
+  &__slider-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.9fr;
+    gap: $spacing-md;
+    height: 520px;
+    overflow: hidden;
+    
+    @include tablet {
+      height: 420px;
+      gap: $spacing-sm;
+    }
+    
+    @include mobile {
+      grid-template-columns: 1fr 1fr;
+      height: 320px;
+      
+      .hero__slider-column--3 {
+        display: none;
+      }
+    }
+  }
+  
+  &__slider-column {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    
+    &--1 {
+      .hero__slider-column-track {
+        animation: slideUp 12s linear infinite;
+      }
+    }
+    
+    &--2 {
+      .hero__slider-column-track {
+        animation: slideDown 14s linear infinite;
+      }
+    }
+    
+    &--3 {
+      .hero__slider-column-track {
+        animation: slideUp 10s linear infinite;
+      }
+    }
+  }
+  
+  &__slider-column-track {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    
+    @include reduced-motion {
+      animation: none !important;
+    }
+    
+    @include mobile {
+      gap: $spacing-sm;
+    }
+  }
+  
+  &__slider-item {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    
+    // Tall rounded rectangle (Column 1 main)
+    &--tall {
+      height: 340px;
+      border-radius: 40px 40px 40px 80px;
+      
+      @include tablet {
+        height: 270px;
+        border-radius: 30px 30px 30px 60px;
+      }
+      
+      @include mobile {
+        height: 200px;
+        border-radius: 24px 24px 24px 48px;
+      }
+    }
+    
+    // Circle shape
+    &--circle {
+      width: 160px;
+      height: 160px;
+      border-radius: $border-radius-full;
+      align-self: center;
+      
+      @include tablet {
+        width: 130px;
+        height: 130px;
+      }
+      
+      @include mobile {
+        width: 100px;
+        height: 100px;
+      }
+    }
+    
+    // Rounded rectangle (Column 2 main)
+    &--rounded {
+      height: 240px;
+      border-radius: 40px;
+      
+      @include tablet {
+        height: 190px;
+        border-radius: 30px;
+      }
+      
+      @include mobile {
+        height: 150px;
+        border-radius: 24px;
+      }
+    }
+    
+    // Oval/ellipse shape
+    &--oval {
+      height: 200px;
+      border-radius: 100px;
+      
+      @include tablet {
+        height: 160px;
+        border-radius: 80px;
+      }
+      
+      @include mobile {
+        height: 130px;
+        border-radius: 65px;
+      }
+    }
+    
+    // Small circle (Column 3 top)
+    &--circle-small {
+      width: 140px;
+      height: 140px;
+      border-radius: $border-radius-full;
+      align-self: center;
+      
+      @include tablet {
+        width: 110px;
+        height: 110px;
+      }
+    }
+    
+    // Pill shape (Column 3 bottom)
+    &--pill {
+      height: 280px;
+      border-radius: 80px 40px 40px 40px;
+      
+      @include tablet {
+        height: 220px;
+        border-radius: 60px 30px 30px 30px;
+      }
+    }
+  }
+  
+  &__slider-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-slow;
+    
+    .hero__slider-item:hover & {
+      transform: scale(1.05);
+    }
+    
+    @include reduced-motion {
+      .hero__slider-item:hover & {
+        transform: none;
+      }
+    }
+  }
+  
+  // Keyframes for dual-axis sliding
+  @keyframes slideUp {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-50%);
+    }
+  }
+  
+  @keyframes slideDown {
+    0% {
+      transform: translateY(-50%);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  
+  // Form Section
+  &__form-wrapper {
+    @include tablet {
+      order: 3;
+    }
+  }
+  
+  &__form {
+    background: rgba($color-primary-light, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: $border-radius-xl;
+    padding: $spacing-xl;
+    border: 1px solid rgba($color-white, 0.1);
+    
+    @include mobile {
+      padding: $spacing-lg;
+    }
+  }
+  
+  &__form-title {
+    font-family: $font-primary;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    margin-bottom: $spacing-lg;
+    
+    @include mobile {
+      font-size: $font-size-lg;
+    }
+  }
+  
+  &__form-group {
+    margin-bottom: $spacing-md;
+    position: relative;
+    
+    &--error {
+      .hero__form-input,
+      .hero__form-select {
+        border-color: $color-error;
+      }
+    }
+  }
+  
+  &__form-label {
+    @include visually-hidden;
+  }
+  
+  &__form-input,
+  &__form-select {
+    @include form-input;
+    color: $color-white;
+  }
+  
+  &__form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='white' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right $spacing-md center;
+    padding-right: $spacing-2xl;
+    cursor: pointer;
+    
+    option {
+      color: $color-text;
+      background-color: $color-white;
+    }
+  }
+  
+  &__form-error {
+    display: none;
+    font-size: $font-size-xs;
+    color: $color-error;
+    margin-top: $spacing-xs;
+    background-color: rgba($color-error, 0.1);
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    
+    .hero__form-group--error & {
+      display: block;
+    }
+  }
+  
+  &__form-submit {
+    @include button-accent;
+    width: 100%;
+    margin-top: $spacing-md;
+    text-transform: uppercase;
+    
+    &:hover {
+      background-color: $color-secondary-light;
+    }
+  }
+  
+  &__form-submit-icon {
+    width: 32px;
+    height: 32px;
+    background-color: $color-primary;
+    border-radius: $border-radius-sm;
+    @include flex-center;
+    margin-right: $spacing-sm;
+    
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: $color-white;
+      transform: rotate(-45deg);
+    }
+  }
+  
+  // Slider Navigation
+  &__slider-nav {
+    position: absolute;
+    bottom: -$spacing-xl;
+    left: 50%;
+    transform: translateX(-50%);
+    @include flex-center;
+    gap: $spacing-sm;
+  }
+  
+  &__slider-dot {
+    @include slider-dot;
+  }
+}
