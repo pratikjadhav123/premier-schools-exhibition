@@ -151,11 +151,11 @@
       order: 2;
     }
     
-    &:hover {
-      .hero__slider-column-track {
-        animation-play-state: paused;
-      }
-    }
+    // &:hover {
+    //   .hero__slider-column-track {
+    //     animation-play-state: paused;
+    //   }
+    // }
   }
   
   &__slider-grid {

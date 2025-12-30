@@ -704,7 +704,7 @@
     pause() {
       this.isPaused = true;
       this.tracks.forEach(track => {
-        track.style.animationPlayState = 'paused';
+        track.style.animationPlayState = 'running';
       });
     },
 
